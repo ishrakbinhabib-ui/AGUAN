@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AGUAN - Empowering girls and building safer futures through youth-led initiatives and climate action." />
+  <meta name="keywords" content="girls empowerment, NGO, Bangladesh, youth leadership, climate action" />
+  <title>AGUAN | Girls Empowerment & Community Development</title>
+
+  <style>
+    :root {
+      --red: #d62828;
+      --dark: #1a1a1a;
+      --light: #ffffff;
+      --gray: #f5f5f5;
+      --light-gray: #ebebeb;
+      --text-gray: #555555;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      margin-top: 70px;
+    }
+
+    /* ============ NAVBAR ============ */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--light);
+      border-bottom: 3px solid var(--red);
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 28px;
+      color: var(--red);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--red);
+      transition: width 0.3s ease;
+    }
+
+    .nav a:hover {
+      color: var(--red);
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .btn-donate {
+      background: var(--red);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-donate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(214, 40, 40, 0.4);
+    }
+
+    /* ============ HERO SECTION ============ */
+    .hero {
+      min-height: calc(100vh - 70px);
+      display: flex;
+      align-items: center;
+      width: 100%;
+      background: linear-gradient(135deg, rgba(214, 40, 40, 0.08) 0%, rgba(255, 255, 255, 1) 100%);
+      padding: 60px 30px;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      margin-bottom: 25px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .hero h1 span {
+      color: var(--red);
+    }
+
+    .hero p {
+      font-size: 19px;
+      margin-bottom: 35px;
+      color: var(--text-gray);
+      line-height: 1.8;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 40px;
+      border: 2px solid var(--red);
+      background: var(--red);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 5px;
+      font-size: 16px;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(214, 40, 40, 0.35);
+    }
+
+    .btn.outline {
+      background: transparent;
+      color: var(--red);
+    }
+
+    .btn.outline:hover {
+      background: var(--red);
+      color: white;
+    }
+
+    /* ============ SECTIONS ============ */
+    section {
+      padding: 90px 30px;
+      width: 100%;
+    }
+
+    section > * {
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .about {
+      background: var(--gray);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 50px;
+      width: 100%;
+    }
+
+    h2 {
+      font-size: 40px;
+      margin-bottom: 30px;
+      font-weight: 800;
+      color: var(--dark);
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: "";
+      position: absolute;
+      bottom: -15px;
+      left: 0;
+      width: 80px;
+      height: 5px;
+      background: var(--red);
+      border-radius: 3px;
+    }
+
+    h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 16px;
+      color: var(--text-gray);
+      line-height: 1.9;
+    }
+
+    /* ============ IMPACT SECTION ============ */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+      width: 100%;
+    }
+      margin-top: 50px;
+    }
+
+    .stat {
+      padding: 40px 30px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: all 0.3s ease;
+      border-top: 5px solid var(--red);
+    }
+
+    .stat:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat h4 {
+      font-size: 52px;
+      color: var(--red);
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .stat p {
+      font-size: 17px;
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    /* ============ PROGRAMS SECTION ============ */
+    .card {
+      background: white;
+      padding: 35px;
+      border-left: 5px solid var(--red);
+      border-radius: 6px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      border-left-color: var(--dark);
+    }
+
+    /* ============ GALLERY SECTION ============ */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+      width: 100%;
+    }
+
+    .img-box {
+      background: linear-gradient(135deg, #e8e8e8 0%, #f2f2f2 100%);
+      height: 280px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #999;
+      font-weight: 600;
+    }
+
+    .img-box:hover {
+      transform: scale(1.05) translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ============ FORMS ============ */
+    .form-section {
+      background: white;
+      padding: 50px 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      margin-top: 35px;
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 700px;
+      border-top: 5px solid var(--red);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    form input,
+    form select,
+    form textarea {
+      width: 100%;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      border: 2px solid var(--light-gray);
+      border-radius: 5px;
+      font-size: 16px;
+      font-family: inherit;
+      transition: all 0.3s ease;
+      background: var(--light);
+    }
+
+    form input:focus,
+    form select:focus,
+    form textarea:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(214, 40, 40, 0.15);
+      background: rgba(214, 40, 40, 0.02);
+    }
+
+    form textarea {
+      min-height: 140px;
+      resize: vertical;
+      font-family: "Segoe UI", Roboto, sans-serif;
+    }
+
+    form button {
+      align-self: flex-start;
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 50px 30px;
+      text-align: center;
+    }
+
+    footer p {
+      color: #ccc;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    footer a {
+      color: var(--red);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    .footer-divider {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      margin: 30px 0;
+    }
+
+    /* ============ CONTACT INFO ============ */
+    .contact-box {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-info {
+      margin-bottom: 25px;
+    }
+
+    .contact-info strong {
+      color: var(--red);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .contact-info a,
+    .contact-info p {
+      font-size: 16px;
+      color: var(--text-gray);
+      text-decoration: none;
+    }
+
+    .contact-info a:hover {
+      color: var(--red);
+      text-decoration: underline;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:active::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .card {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(214, 40, 40, 0.25);
+    }
+
+    .stat {
+      transition: all 0.3s ease;
+    }
+
+    .stat:hover {
+      transform: scale(1.05);
+    }
+
+    .stat:hover h4 {
+      color: var(--red);
+    }
+
+    .img-box {
+      transition: all 0.4s ease;
+    }
+
+    .img-box:hover {
+      transform: scale(1.08);
+      filter: brightness(1.1);
+    }
+
+    .contact-box {
+      transition: all 0.3s ease;
+    }
+
+    .contact-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(214, 40, 40, 0.15);
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 40px; }
+      h2 { font-size: 32px; }
+      h2::after { width: 60px; }
+      .nav-links { gap: 18px; font-size: 13px; }
+      section { padding: 60px 20px; }
+      .btn-group { flex-direction: column; }
+      .btn { width: 100%; }
+      .stats { gap: 25px; }
+      .stat h4 { font-size: 40px; }
+    }
+
+    @media (max-width: 480px) {
+      .nav { padding: 10px 15px; }
+      .logo { font-size: 22px; letter-spacing: 1px; }
+      .nav-links { gap: 12px; font-size: 12px; }
+      .hero { padding: 40px 15px; }
+      .hero h1 { font-size: 30px; }
+      .hero p { font-size: 16px; }
+      h2 { font-size: 26px; }
+      section { padding: 50px 15px; }
+      .grid { gap: 30px; }
+      .form-section { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="nav">
+    <div class="logo">AGUAN</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#impact">Impact</a>
+      <a href="#programs">Programs</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#join">Join</a>
+      <a href="#contact">Contact</a>
+      <a href="https://donate.aguan.org" target="_blank" rel="noopener noreferrer" class="btn-donate">Donate</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO SECTION ============ -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Empowering Youth.<br><span>Creating Sustainable Change.</span></h1>
+    <p>A youth-led non-profit organization transforming lives through comprehensive education, leadership development, and community empowerment—with a special focus on girls' empowerment and climate action across Bangladesh and beyond.</p>
+    <div class="btn-group">
+      <a href="#about" class="btn">Learn Our Mission</a>
+      <a href="#join" class="btn outline">Get Involved</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT SECTION ============ -->
+<section class="about" id="about">
+  <div class="grid">
+    <div>
+      <h2>About AGUAN</h2>
+      <p>AGUAN is a Bangladesh-based non-profit organization working directly with young people from underprivileged communities—with special emphasis on girls—to build leadership, critical thinking, and sustainable awareness through innovative education programs and grassroots action initiatives. We believe in the transformative power of youth-led solutions to address systemic challenges including education inequality, climate crisis, gender-based discrimination, and economic exclusion. Our approach combines classroom training with practical community engagement and mentorship networks.</p>
+    </div>
+    <div>
+      <h2>Mission & Vision</h2>
+      <p style="margin-bottom: 20px;"><strong style="color: var(--dark); font-size: 17px;">Our Mission:</strong> Empower youth—especially girls—to develop leadership skills, critical consciousness, and agency to become agents of social and environmental change in their communities and beyond.</p>
+      <p><strong style="color: var(--dark); font-size: 17px;">Our Vision:</strong> An inclusive, equitable society where all youth have equal access to quality education, leadership opportunities, secure spaces for civic participation, and the power to shape their futures and contribute to sustainable, just social change.</p>
+    </div>
+  </div>
+
+  <div style="max-width: 900px; margin-top: 60px;">
+    <h2 style="margin-bottom: 30px;">Why AGUAN Exists</h2>
+    <p>Millions of youth across Bangladesh and the developing world lack access to quality education, meaningful leadership opportunities, and safe spaces to develop their potential. Critical challenges—gender inequality, climate crisis, economic exclusion, and limited civic participation—disproportionately affect young people, particularly girls. Systemic barriers of poverty, discrimination, and limited resources prevent talented youth from becoming change-makers. AGUAN was created to directly dismantle these barriers by working at grassroots level with dedicated young leaders and their communities. We combine evidence-based education, skills training, mentorship networks, and community mobilization to build youth agency and capacity for meaningful change. Our approach is youth-centered, participatory, and focused on sustainable impact—not just short-term interventions.</p>
+  </div>
+
+  <div style="max-width: 900px; margin-top: 50px; background: var(--gray); padding: 30px; border-radius: 8px; border-left: 5px solid var(--red);">
+    <h3 style="margin-bottom: 15px; font-size: 18px;">Our Core Values</h3>
+    <p style="margin-bottom: 12px;"><strong>Youth Leadership:</strong> Young people as agents of change, not beneficiaries.</p>
+    <p style="margin-bottom: 12px;"><strong>Gender Equity:</strong> Intentional focus on girls' empowerment and women's leadership.</p>
+    <p style="margin-bottom: 12px;"><strong>Climate Justice:</strong> Understanding environmental crisis through equity and social justice lens.</p>
+    <p style="margin-bottom: 12px;"><strong>Community-Centered:</strong> Rooted in grassroots needs and local wisdom.</p>
+    <p><strong>Transparency & Accountability:</strong> 100% volunteer-run, community-accountable organization.</p>
+  </div>
+</section>
+
+<!-- ============ IMPACT SECTION ============ -->
+<section id="impact">
+  <h2>Our Impact & Reach</h2>
+  <p style="text-align: center; color: var(--text-gray); margin-bottom: 50px; font-size: 16px;">Since our founding, AGUAN has directly engaged with thousands of young people across Bangladesh, creating tangible pathways to leadership, education, and community participation.</p>
+  <div class="stats">
+    <div class="stat">
+      <h4>30+</h4>
+      <p>Schools & Communities Reached</p>
+      <p style="font-size: 12px; color: #999; margin-top: 8px;">Direct partnerships & ongoing programs</p>
+    </div>
+    <div class="stat">
+      <h4>800+</h4>
+      <p>Youth Directly Empowered</p>
+      <p style="font-size: 12px; color: #999; margin-top: 8px;">Training, mentorship & leadership</p>
+    </div>
+    <div class="stat">
+      <h4>50+</h4>
+      <p>Workshops & Events Conducted</p>
+      <p style="font-size: 12px; color: #999; margin-top: 8px;">Education & community mobilization</p>
+    </div>
+    <div class="stat">
+      <h4>100%</h4>
+      <p>Volunteer-Driven Impact</p>
+      <p style="font-size: 12px; color: #999; margin-top: 8px;">No overhead, community-accountable</p>
+    </div>
+  </div>
+  <div style="margin-top: 60px; background: var(--light-gray); padding: 30px; border-radius: 8px;">
+    <h3 style="text-align: center; margin-bottom: 25px; font-size: 18px;">What We've Accomplished</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px;">
+      <div style="padding: 20px; text-align: center;">
+        <div style="font-size: 32px; margin-bottom: 10px;">🎓</div>
+        <p style="font-weight: 600; margin-bottom: 8px;">Leadership Training</p>
+        <p style="font-size: 13px; color: var(--text-gray);">500+ young people trained in public speaking, civic engagement & critical thinking</p>
+      </div>
+      <div style="padding: 20px; text-align: center;">
+        <div style="font-size: 32px; margin-bottom: 10px;">🌱</div>
+        <p style="font-weight: 600; margin-bottom: 8px;">Climate Action</p>
+        <p style="font-size: 13px; color: var(--text-gray);">12 school sustainability clubs established & community tree-planting initiatives</p>
+      </div>
+      <div style="padding: 20px; text-align: center;">
+        <div style="font-size: 32px; margin-bottom: 10px;">👥</div>
+        <p style="font-weight: 600; margin-bottom: 8px;">Mentorship Networks</p>
+        <p style="font-size: 13px; color: var(--text-gray);">150+ one-on-one mentoring relationships connecting youth with leaders</p>
+      </div>
+      <div style="padding: 20px; text-align: center;">
+        <div style="font-size: 32px; margin-bottom: 10px;">📢</div>
+        <p style="font-weight: 600; margin-bottom: 8px;">Community Awareness</p>
+        <p style="font-size: 13px; color: var(--text-gray);">25+ community forums & social change campaigns mobilizing thousands</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMS SECTION ============ -->
+<section id="programs" class="about">
+  <h2>Our Core Programs</h2>
+  <p style="text-align: center; color: var(--text-gray); margin-bottom: 40px; font-size: 16px;">We deliver integrated, evidence-based programs combining education, mentorship, and grassroots mobilization:</p>
+  <div class="grid">
+    <div class="card" style="padding: 25px;">
+      <div style="font-size: 40px; margin-bottom: 15px;">🎤</div>
+      <h3 style="margin-bottom: 12px; font-size: 16px;">Youth Leadership & Civic Engagement</h3>
+      <p style="font-size: 13px; color: var(--text-gray); line-height: 1.6;">Intensive training in public speaking, critical thinking, advocacy skills, and democratic participation. Participants develop confidence to lead change in their communities and become informed, engaged citizens.</p>
+    </div>
+    <div class="card" style="padding: 25px;">
+      <div style="font-size: 40px; margin-bottom: 15px;">🌍</div>
+      <h3 style="margin-bottom: 12px; font-size: 16px;">Climate Education & Green Initiatives</h3>
+      <p style="font-size: 13px; color: var(--text-gray); line-height: 1.6;">Environmental curriculum linking climate crisis to social justice. Young people establish school sustainability clubs, conduct community awareness, organize tree-planting drives, and develop climate solutions grounded in local context.</p>
+    </div>
+    <div class="card" style="padding: 25px;">
+      <div style="font-size: 40px; margin-bottom: 15px;">📢</div>
+      <h3 style="margin-bottom: 12px; font-size: 16px;">Community Mobilization & Social Change</h3>
+      <p style="font-size: 13px; color: var(--text-gray); line-height: 1.6;">Youth-led campaigns addressing gender equality, education access, and social justice. Through community forums, awareness sessions, and grassroots organizing, we amplify youth voices and drive collective action for systemic change.</p>
+    </div>
+    <div class="card" style="padding: 25px;">
+      <div style="font-size: 40px; margin-bottom: 15px;">🤝</div>
+      <h3 style="margin-bottom: 12px; font-size: 16px;">Mentorship & Leadership Networks</h3>
+      <p style="font-size: 13px; color: var(--text-gray); line-height: 1.6;">Structured mentoring connecting young leaders with experienced changemakers. Beyond individual relationships, we build networks enabling peer learning, resource sharing, and collective strategy for sustained community development.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY SECTION ============ -->
+<section id="gallery">
+  <h2>Our Work in Action</h2>
+  <p style="text-align: center; color: var(--text-gray); margin-bottom: 40px; font-size: 16px;">See the impact of youth leadership and community transformation across Bangladesh:</p>
+  <div class="gallery">
+    <div class="img-box" style="cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;">
+      <div style="font-size: 36px;">🎤</div>
+      <span>Community Event 2024</span>
+      <p style="font-size: 11px; color: #aaa; text-align: center;">Youth-led awareness sessions</p>
+    </div>
+    <div class="img-box" style="cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;">
+      <div style="font-size: 36px;">👩‍🎓</div>
+      <span>Leadership Workshop</span>
+      <p style="font-size: 11px; color: #aaa; text-align: center;">Public speaking & advocacy training</p>
+    </div>
+    <div class="img-box" style="cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;">
+      <div style="font-size: 36px;">🌱</div>
+      <span>Climate Action Initiative</span>
+      <p style="font-size: 11px; color: #aaa; text-align: center;">School sustainability clubs</p>
+    </div>
+    <div class="img-box" style="cursor: pointer; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px;">
+      <div style="font-size: 36px;">👥</div>
+      <span>Mentorship Program</span>
+      <p style="font-size: 11px; color: #aaa; text-align: center;">One-on-one youth guidance</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOIN SECTION ============ -->
+<section id="join" class="about">
+  <h2>Join Our Movement</h2>
+  <p style="margin-bottom: 15px; font-size: 17px;">We invite passionate individuals and organizations to join us in transforming lives through youth empowerment, climate action, and community development. Whether you want to volunteer, partner with us, mentor young leaders, provide resources, or contribute your expertise—we welcome you. Together, we're building a movement where youth lead sustainable, equitable change in their communities.</p>
+  <p style="margin-bottom: 25px; font-size: 14px; color: var(--text-gray);"><strong>Ways to Get Involved:</strong> Volunteer as a trainer or mentor • Join our organizing committee • Partner as a school or organization • Donate to support programs • Sponsor a workshop or initiative • Share your professional expertise • Become a corporate partner • Advocate for our mission</p>
+  <div class="form-section">
+    <form action="https://formspree.io/f/mwkgrabc" method="POST">
+      <input type="text" name="name" placeholder="Your Full Name" required>
+      <input type="email" name="email" placeholder="Your Email Address" required>
+      <input type="tel" name="phone" placeholder="Phone Number (Optional)">
+      <select name="interest" required>
+        <option value="">How would you like to contribute?</option>
+        <option value="Volunteer">Volunteer as Trainer/Mentor</option>
+        <option value="Organize">Join Organizing Committee</option>
+        <option value="Mentor">Become a Mentor</option>
+        <option value="Partner">Partner Organization/School</option>
+        <option value="Donate">Make a Donation</option>
+        <option value="Sponsor">Sponsor a Program</option>
+        <option value="Corporate">Corporate Partnership</option>
+        <option value="Expertise">Share Your Expertise</option>
+        <option value="Advocate">Become an Advocate</option>
+        <option value="Other">Other Inquiry</option>
+      </select>
+      <textarea name="message" placeholder="Tell us about yourself, your background, interests, and how you'd like to contribute to our mission..." required></textarea>
+      <button type="submit" class="btn">Send Inquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CONTACT SECTION ============ -->
+<section id="contact" class="about">
+  <div style="max-width: 1200px; margin: 0 auto; width: 100%;">
+    <h2>Get in Touch</h2>
+    <p style="text-align: center; color: var(--text-gray); font-size: 16px; margin-top: 15px; margin-bottom: 40px;">Have questions or want to get involved? We'd love to hear from you. Reach out using any of the methods below.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-top: 50px;">
+      <div class="contact-box" style="text-align: center;">
+        <div class="contact-info">
+          <div style="font-size: 48px; margin-bottom: 15px;">📧</div>
+          <strong style="font-size: 18px;">Email</strong>
+          <p style="color: var(--text-gray); font-size: 13px; margin-top: 8px; margin-bottom: 12px;">General inquiries & support</p>
+          <a href="mailto:info@aguan.org" style="font-size: 15px; display: block; margin-top: 10px; font-weight: 600; color: var(--red); text-decoration: none;">info@aguan.org</a>
+        </div>
+      </div>
+
+      <div class="contact-box" style="text-align: center;">
+        <div class="contact-info">
+          <div style="font-size: 48px; margin-bottom: 15px;">📞</div>
+          <strong style="font-size: 18px;">Call Us</strong>
+          <p style="color: var(--text-gray); font-size: 13px; margin-top: 8px; margin-bottom: 12px;">Mon-Fri, 10am-6pm (Bangladesh)</p>
+          <a href="tel:+8801234567890" style="font-size: 15px; display: block; margin-top: 10px; font-weight: 600; color: var(--red); text-decoration: none;">+880 1234 567890</a>
+        </div>
+      </div>
+
+      <div class="contact-box" style="text-align: center;">
+        <div class="contact-info">
+          <div style="font-size: 48px; margin-bottom: 15px;">📍</div>
+          <strong style="font-size: 18px;">Office Location</strong>
+          <p style="color: var(--text-gray); font-size: 13px; margin-top: 8px; margin-bottom: 12px;">Youth-led initiatives across</p>
+          <p style="font-size: 15px; font-weight: 600; color: var(--dark);">Dhaka, Bangladesh</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--light-gray);">
+      <h3 style="text-align: center; font-size: 20px; margin-bottom: 25px;">Follow & Connect</h3>
+      <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+        <a href="https://www.facebook.com/aguanorg" target="_blank" rel="noopener noreferrer" class="btn" style="padding: 12px 20px; font-size: 14px; background: transparent; color: var(--red); border: 2px solid var(--red);">Facebook</a>
+        <a href="https://www.instagram.com/aguan.org" target="_blank" rel="noopener noreferrer" class="btn" style="padding: 12px 20px; font-size: 14px; background: transparent; color: var(--red); border: 2px solid var(--red);">Instagram</a>
+        <a href="https://twitter.com/aguan_org" target="_blank" rel="noopener noreferrer" class="btn" style="padding: 12px 20px; font-size: 14px; background: transparent; color: var(--red); border: 2px solid var(--red);">Twitter/X</a>
+        <a href="https://www.linkedin.com/company/aguan-org" target="_blank" rel="noopener noreferrer" class="btn" style="padding: 12px 20px; font-size: 14px; background: transparent; color: var(--red); border: 2px solid var(--red);">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer style="padding: 50px 30px; background: var(--gray);">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-bottom: 40px;">
+      <div>
+        <h3 style="font-size: 24px; color: var(--red); margin-bottom: 12px; letter-spacing: 1px; text-transform: uppercase; font-weight: 800;">AGUAN</h3>
+        <p style="font-size: 14px; color: var(--text-gray); line-height: 1.8;">A youth-led non-profit organization empowering girls and building safer futures through education, leadership development, and climate action across Bangladesh.</p>
+      </div>
+      <div>
+        <h4 style="font-size: 16px; color: var(--dark); margin-bottom: 15px; font-weight: 700;">Quick Links</h4>
+        <ul style="list-style: none;">
+          <li style="margin-bottom: 8px;"><a href="#about" style="color: var(--text-gray); text-decoration: none; font-size: 14px; transition: color 0.3s;">About Us</a></li>
+          <li style="margin-bottom: 8px;"><a href="#impact" style="color: var(--text-gray); text-decoration: none; font-size: 14px; transition: color 0.3s;">Our Impact</a></li>
+          <li style="margin-bottom: 8px;"><a href="#programs" style="color: var(--text-gray); text-decoration: none; font-size: 14px; transition: color 0.3s;">Programs</a></li>
+          <li style="margin-bottom: 8px;"><a href="#join" style="color: var(--text-gray); text-decoration: none; font-size: 14px; transition: color 0.3s;">Get Involved</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-size: 16px; color: var(--dark); margin-bottom: 15px; font-weight: 700;">Contact & Social</h4>
+        <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 10px;"><a href="mailto:info@aguan.org" style="color: var(--red); text-decoration: none;">info@aguan.org</a></p>
+        <p style="font-size: 14px; color: var(--text-gray); margin-bottom: 15px;"><a href="tel:+8801234567890" style="color: var(--red); text-decoration: none;">+880 1234 567890</a></p>
+        <div style="display: flex; gap: 12px;">
+          <a href="https://www.facebook.com/aguanorg" target="_blank" rel="noopener noreferrer" style="color: var(--red); text-decoration: none; font-weight: 600; font-size: 13px;">FB</a>
+          <a href="https://www.instagram.com/aguan.org" target="_blank" rel="noopener noreferrer" style="color: var(--red); text-decoration: none; font-weight: 600; font-size: 13px;">IG</a>
+          <a href="https://twitter.com/aguan_org" target="_blank" rel="noopener noreferrer" style="color: var(--red); text-decoration: none; font-weight: 600; font-size: 13px;">X</a>
+          <a href="https://www.linkedin.com/company/aguan-org" target="_blank" rel="noopener noreferrer" style="color: var(--red); text-decoration: none; font-weight: 600; font-size: 13px;">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top: 1px solid #ddd; padding-top: 25px; text-align: center;">
+      <p style="font-size: 13px; color: #999;">© 2026 AGUAN — Empowering Girls. Building Safer Futures. | Registered Non-Profit Organization, Bangladesh</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+  // Smooth scroll for navigation links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+
+  // Gallery lightbox with enhanced functionality
+  const galleryBoxes = document.querySelectorAll('.img-box');
+  const overlay = document.createElement('div');
+  
+  overlay.style.cssText = `
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+  `;
+  
+  const lightboxImage = document.createElement('div');
+  lightboxImage.style.cssText = `
+    width: 85%;
+    max-width: 800px;
+    height: auto;
+    max-height: 80vh;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+  `;
+  
+  const imageContent = document.createElement('div');
+  imageContent.style.cssText = `
+    text-align: center;
+    width: 100%;
+  `;
+  
+  imageContent.innerHTML = '<p style="font-size: 18px; color: #999; font-weight: 600;">Image Gallery</p>';
+  
+  const closeBtn = document.createElement('button');
+  closeBtn.innerHTML = '✕';
+  closeBtn.style.cssText = `
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--red);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 2001;
+  `;
+  
+  closeBtn.addEventListener('mouseover', () => {
+    closeBtn.style.transform = 'scale(1.1)';
+  });
+  
+  closeBtn.addEventListener('mouseout', () => {
+    closeBtn.style.transform = 'scale(1)';
+  });
+  
+  lightboxImage.appendChild(imageContent);
+  lightboxImage.appendChild(closeBtn);
+  overlay.appendChild(lightboxImage);
+  document.body.appendChild(overlay);
+
+  galleryBoxes.forEach((box, index) => {
+    box.addEventListener('click', () => {
+      imageContent.innerHTML = `
+        <p style="font-size: 16px; color: #666; margin-bottom: 15px;">${box.textContent}</p>
+        <div style="width: 100%; height: 400px; background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+          <p style="color: #999; font-weight: 600;">Image ${index + 1}</p>
+        </div>
+      `;
+      overlay.style.display = 'flex';
+    });
+  });
+
+  closeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    overlay.style.display = 'none';
+  });
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) {
+      overlay.style.display = 'none';
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      overlay.style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
